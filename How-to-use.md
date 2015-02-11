@@ -1,0 +1,1 @@
+Here need to describe how we can interact with generator and features that generator is create.
