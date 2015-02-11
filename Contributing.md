@@ -1,0 +1,1 @@
+Here need to explain how new service or fix can be applied to generator.
