@@ -1,0 +1,1 @@
+Fill with information how to use API in client side.
