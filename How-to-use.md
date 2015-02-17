@@ -163,6 +163,10 @@ Each service is done in this way. You just call `.create()` with type of service
 
 If you want to see more detailed description, then better to look into `/api/services` folder.
 
+## Method Overriding
+
+For clients which doesn't support `PUT`, `DELETE`, etc. methods, you can override them in `X-HTTP-Method-Override` header. For example, you need make `PUT /v1/user/:id`. You can do this with method overriding like this `GET /v1/user/:id` and header value `X-HTTP-Method-Override: PUT`.
+
 ## Swagger Documentation
 
 TODO
