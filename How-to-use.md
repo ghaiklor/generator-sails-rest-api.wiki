@@ -1,10 +1,18 @@
 ## Blueprints
 
+TODO
+
 ## Controllers
+
+TODO
 
 ## Models
 
+TODO
+
 ## Policies
+
+TODO
 
 ### isOurApp.js
 
@@ -15,6 +23,8 @@ So each request which doesn't include `Application-Token` will be rejected.
 It's kinda of private API and only allowed users can make requests.
 
 ### isAuthenticated.js
+
+TODO
 
 ## Responses
 
@@ -73,4 +83,8 @@ Each service is done in this way. You just call `.create()` with type of service
 
 ## Swagger Documentation
 
+TODO
+
 ## Mocha Tests
+
+TODO
