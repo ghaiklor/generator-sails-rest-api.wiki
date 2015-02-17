@@ -1,8 +1,12 @@
-## How to use
+## Blueprints
 
-### Policies
+## Controllers
 
-#### isOurApp.js
+## Models
+
+## Policies
+
+### isOurApp.js
 
 File `api/policies/isOurApp.js` contains secret token which you should give to your frontend developers.
 
@@ -10,7 +14,9 @@ So each request which doesn't include `Application-Token` will be rejected.
 
 It's kinda of private API and only allowed users can make requests.
 
-### Responses
+### isAuthenticated.js
+
+## Responses
 
 Each response in Sails is customized to fit this requirement: response should contains `code`, `message` and `response`.
 
@@ -47,7 +53,7 @@ And this code will returns this response:
 }
 ```
 
-### Services
+## Services
 
 Each service has factory class and service which proxies to that factory class.
 
@@ -64,3 +70,7 @@ console.log(jwt); // Prints out JWT token with payload
 ```
 
 Each service is done in this way. You just call `.create()` with type of service and options object.
+
+## Swagger Documentation
+
+## Mocha Tests
