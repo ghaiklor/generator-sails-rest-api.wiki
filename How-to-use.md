@@ -1,6 +1,23 @@
 ## Blueprints
 
-TODO
+Sails has default blueprints that binds automatically to REST routes.
+
+All default CRUD routes has been re-implemented in our own blueprints, available under `api/blueprints` folder.
+
+Let's take a look on blueprints list and give a short introduction to it.
+
++ `add.js` - `POST /:model/:id/:collectionAttribute` - Add record to model's collection;
++ `create.js` - `POST /:model` - Create record in database;
++ `destroy.js` - `DELETE /:model/:id` - Destroy record from database;
++ `find.js` - `GET /:model` - Get records from database based on criteria;
++ `findOne.js` - `GET /:model/:id` - Get one record from database based on record ID;
++ `populate.js` - `GET /:model/:id/relation` - Populate an association;
++ `remove.js` - `DELETE /:model/:id/:collectionAttribute/:id` - Remove record from model's collection;
++ `update.js` - `PUT /:model/:id` - Update record in database;
+
+Blueprints like `create`, `destroy`, `find`, `findOne`, `update` overrides default blueprints, that giving to us more simplified processing of requests and removing unused features from them.
+
+If you want add your own processing, you can override them in `api/blueprints` folder.
 
 ## Controllers
 
