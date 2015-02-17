@@ -1,5 +1,3 @@
-# Getting Started
-
 Start using generator is very simple.
 
 ## Installing modules
