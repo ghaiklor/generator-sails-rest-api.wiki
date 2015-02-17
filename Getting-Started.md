@@ -30,4 +30,6 @@ After scaffolding the project you can use this project as before. Just run the `
 node app.js
 ```
 
+## Congratulations
+
 Congratulations, you just have setup your first Sails REST API :+1: 
