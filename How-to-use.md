@@ -21,7 +21,104 @@ If you want add your own processing, you can override them in `api/blueprints` f
 
 ## Controllers
 
-TODO
+Here all is simple. I've just added `AuthController.js` with authorization routes which automatically binds to `/v1/auth/signin`, `/v1/auth/signup`, `/v1/auth/facebook` and `/v1/auth/twitter` routes.
+
+Let me describe each route and parameters that you need to send.
+
+### `POST /v1/auth/signin`
+
+Fields `username` and `password`. `username` can be either `username` or `email`. Authorization executing within passport local strategy configured in `config/passport.js`.
+
+Request example:
+
+```json
+{
+    "username": "ghaiklor@gmail.com",
+    "password": "My Awesome Password"
+}
+```
+
+Response example:
+
+```json
+{
+    "code": "OK",
+    "message": "OK",
+    "response": {
+        "token": "<JWT here>",
+        "user": "<User model here>"
+    }
+}
+```
+
+### `POST /v1/auth/signup`
+
+Simple route where just new `User` model is created and stored in persistent database.
+
+You can send any values declared in `User` model in POST body and it will create model with your data.
+
+Request example:
+
+```json
+{
+    "username": "ghaiklor",
+    "password": "Generator is awesome",
+    "email": "ghaiklor@gmail.com"
+}
+```
+
+Response example:
+
+```json
+{
+    "code": "OK",
+    "message": "OK",
+    "response": {
+        "token": "<JWT here>",
+        "user": "<User model here>"
+    }
+}
+```
+
+### `POST /v1/auth/facebook`
+
+#### Authorizing user via Facebook
+
+If you want register new user via Facebook, then you should authorize the user on client side and get generated Facebook access token. This access token you must send to this route and then I'll determine if this user exists in database. If yes - sign in, if not exists - sign up.
+
+Request example:
+```json
+{
+    "access_token": "<Facebook access token>"
+}
+```
+
+Response example:
+
+```json
+{
+    "code": "OK",
+    "message": "OK",
+    "response": {
+        "token": "<JWT here>",
+        "user": "<User model here>"
+    }
+}
+```
+
+#### Linking Facebook to existing user
+
+If you want link the Facebook profile to registered user, you should send with `access_token` parameter as describe above with `JWT` token in `Authorization` header. So I'll know that this user is already logged in and I should link this account to Facebook profile.
+
+### `POST /v1/auth/twitter`
+
+#### Authorizing user via Twitter
+
+All the same as with Facebook except the parameters names. You must send fields `oauth_token`, `oauth_token_secret` and `user_id` (Twitter user ID).
+
+#### Linking Twitter to existing user
+
+The same as with Facebook. Send `oauth_token`, `oauth_token_secret` and `user_id` with `Authorization: JWT <JWT token here>` in headers.
 
 ## Models
 
