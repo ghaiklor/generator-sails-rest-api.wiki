@@ -1,5 +1,3 @@
-# Contributing
-
 At this page we explain how you can contribute to our project.
 
 ## Branch explanation
