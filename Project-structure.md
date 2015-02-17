@@ -1,1 +1,0 @@
-TODO: fill with information about generated project structure
