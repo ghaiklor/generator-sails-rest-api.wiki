@@ -23,7 +23,7 @@ Yeoman generator that provides already configured and optimized Sails REST API w
 - Integrated Swagger doc specification in `doc` folder;
 - Integrated Mocha tests for all `blueprints`, `controllers`, `models`, `policies`, `responses` and `services`. After generating you can execute `npm test`;
 
-## Ready-2-use services
+## ready-2-use services
 
 |  Service Name  |               Implemented providers              |
 |:--------------:|:------------------------------------------------:|
@@ -33,7 +33,7 @@ Yeoman generator that provides already configured and optimized Sails REST API w
 | PusherService  | Apple Push Notifications, Google Cloud Messaging |
 | SmsService     | Twilio                                           |
 | SocialService  | Facebook                                         |
-| StorageService | Amazon Google Cloud                              |
+| StorageService | Amazon S3, Google Cloud                          |
 
 ## How can I get latest dev version of generator?
 
