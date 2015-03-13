@@ -1,27 +1,16 @@
+# Contributing
+
 At this page we explain how you can contribute to our project.
 
-## Branch explanation
+## Creating issue
 
-Our repository has two main branches:
-
-1. [master](https://github.com/ghaiklor/generator-sails-rest-api/tree/master "Master Branch")
-2. [dev](https://github.com/ghaiklor/generator-sails-rest-api/tree/dev "Development Branch")
-
-All stable releases will merge into `master` branch. So if you want get and use last stable release ready for production - use `master` branch.
-
-But, of course, you can use edge version and check out our latest features. They are may be unstable and not tested, so they are not ready for production. All those changes and features will merge into `dev` branch.
-
-Other branches it's only helper branches which can close at any time. In general we have 3 types of branches:
-
-- Feature branches;
-- Release branches;
-- Hotfix branches;
-
-Advanced description you will read below in "Git workflow" section.
+If you have any proposal or want to report about bug, feel free to create issue.
+We don't moderate issues and will answer you as soon as possible.
 
 ## Get the project
 
 ### Clone repository
+
 Clone repository to your computer.
 
 ```bash
@@ -30,7 +19,9 @@ git clone git@github.com:ghaiklor/generator-sails-rest-api.git # via SSH
 ```
 
 ### Install dependencies
-We are using `npm` for manage dependencies. So all development dependencies is declared into `package.json` and you can install it simply call `npm install`.
+
+We are using `npm` for manage dependencies.
+So all development dependencies is declared into `package.json` and you can install it simply call `npm install`.
 
 ```bash
 cd generator-sails-rest-api
@@ -39,7 +30,10 @@ npm install
 
 ### Run generator-sails-rest-api locally
 
-When you clone the repository, you can link this repository as global npm module in your system. Then check if this linked up by executing `npm -g list --depth=0`. If everything is correct, you will see path to your cloned repository. After linking, you can call `yo sails-rest-api` and run generator locally.
+When you clone the repository, you can link this repository as global npm module in your system.
+Then check if this linked up by executing `npm -g list --depth=0`.
+If everything is correct, you will see path to your cloned repository.
+After linking, you can call `yo sails-rest-api` and run generator locally.
 
 ```bash
 git clone https://github.com/ghaiklor/generator-sails-rest-api.git
@@ -48,13 +42,28 @@ sudo npm link
 yo sails-rest-api
 ```
 
-## Tests
+## Branch explanation
 
-We are using Mocha for testing. All test cases located into `test` folder and splitted like source files splitted. For every file in `api/` folder we create appropriate in `test/` folder.
+Our repository has two main branches:
 
-When you create new feature or fix some bug, you **MUST** write test case for it in `test` folder. For example, you add new feature to `api/services/cipher/BCryptCipher.js`. After that you need modify `test/services/cipher/BCryptCipher.js` for corresponds to new feature.
+1. [master](https://github.com/ghaiklor/generator-sails-rest-api/tree/master "Master Branch")
+2. [dev](https://github.com/ghaiklor/generator-sails-rest-api/tree/dev "Development Branch")
 
-For run tests just call `npm test`.
+All stable releases will merge into `master` branch.
+So if you want get and use last stable release ready for production - use `master` branch.
+
+But, of course, you can use edge version and check out our latest features.
+They are may be unstable and not tested, so they are not ready for production.
+All those changes and features will merge into `dev` branch.
+
+Other branches it's only helper branches which can close at any time.
+In general we have 3 types of branches:
+
++ Feature branches;
++ Release branches;
++ Hotfix branches;
+
+Advanced description you will read below in "Git workflow" section.
 
 ## Git workflow
 
@@ -64,7 +73,11 @@ In general, we are using `master` branch for stable releases (and ONLY stable re
 
 ### Feature/bug branches
 
-Let's say you want realize new feature or fix something. You **MUST** checkout to new branch from `dev` branch. Created branch **MUST** have name that begins with **feature-...** or **bug-...** This name conventions simplify work with many branches and we can got what exactly each branch doing. When you finish with branch, manually merge feature-branch into `dev`).
+Let's say you want realize new feature or fix something.
+You **MUST** checkout to new branch from `dev` branch.
+Created branch **MUST** have name that begins with **feature-...** or **bug-...**.
+This name conventions simplify work with many branches and we can got what exactly each branch doing.
+When you finish with branch, manually merge feature-branch into `dev`.
 
 ```bash
 git checkout dev # Checkout to dev branch
@@ -83,11 +96,14 @@ git branch -d feature-awesome # And you can delete old branch
 git push -u origin dev # Push changes to origin server
 ```
 
-**_Note_**: If you dont have rights for push\merge into `dev`, create pull request and we accept it ourselves.
+**_Note_**: If you don't have rights for push\merge into `dev`, create pull request and we accept it ourselves.
 
 ### Release branches
 
-When we decide that `dev` branch is ready for release, we are create new branch with **release-...** prefix. In this branch we update metadata and fix **ONLY** bugs. When release branch will proceed all last checks and tests, we merge release branch into `master` and `dev`. And add tag in `master` branch with appropriate release version.
+When we decide that `dev` branch is ready for release, we are create new branch with **release-...** prefix.
+In this branch we update metadata and fix **ONLY** bugs.
+When release branch will proceed all last checks and tests, we merge release branch into `master` and `dev`.
+And add tag in `master` branch with appropriate release version.
 
 ```bash
 git checkout dev # Switch to development branch
@@ -113,7 +129,10 @@ git push -u origin --tags # With tags too
 
 ### Hotfix branches
 
-When some seriously error or bug occurs into stable release (`master`) we make hotfix branch. Hotfix branch **MUST** begins with **hotfix-...** prefix. After fixes we merge hotfix branch into `master` and `dev`. Also increment patch version and publish this hotfix as new version.
+When some seriously error or bug occurs into stable release (`master`) we make hotfix branch.
+Hotfix branch **MUST** begins with **hotfix-...** prefix.
+After fixes we merge hotfix branch into `master` and `dev`.
+Also increment patch version and publish this hotfix as new version.
 
 ```bash
 git checkout master # Switch to master branch
@@ -134,9 +153,22 @@ git push -u origin --all # Push all changes to origin server
 git push -u origin --tags # And push tags to origin server
 ```
 
+## Tests
+
+We are using Mocha for testing.
+All test cases located into `test` folder and split like source files split.
+For every file in `api/` folder we create appropriate in `test/` folder.
+
+When you create new feature or fix some bug, you **MUST** write test case for it in `test` folder.
+For example, you add new feature to `api/services/cipher/BCryptCipher.js`.
+After that you need modify `test/services/cipher/BCryptCipher.js` for corresponds to new feature.
+
+For run tests just call `npm test`.
+
 ## Versions
 
-We are using "Semantic Versioning". You can find rules how to use it [here](http://semver.org/).
+We are using "Semantic Versioning".
+You can find rules how to use it [here](http://semver.org/).
 
 In general, 4 types of version exists:
 
