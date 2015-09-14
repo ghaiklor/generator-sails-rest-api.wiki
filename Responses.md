@@ -3,7 +3,7 @@
 We have overridden the default Sails responses so they are fit to REST API needs.
 Those responses are located in `api/responses` folder so that you can modify them if you need.
 
-Each response will respond with following JSON structure, for instance:
+Each response will respond with following JSON structure:
 
 ```json
 {
