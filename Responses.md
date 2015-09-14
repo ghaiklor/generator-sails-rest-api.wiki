@@ -1,9 +1,9 @@
 ## Quick Overview
 
-We have override default Sails responses so they are fit to REST API needs.
-Those responses are located under `api/responses` folder so that you can modify them if you need.
+We have overridden the default Sails responses so they are fit to REST API needs.
+Those responses are located in `api/responses` folder so that you can modify them if you need.
 
-Each response respond with following JSON structure, for instance:
+Each response will respond with following JSON structure, for instance:
 
 ```json
 {
@@ -21,17 +21,31 @@ Each response respond with following JSON structure, for instance:
 
 We have a few responses with pre-defined HTTP status, code and message already implemented.
 
-+ `res.badRequest()` - HTTP status code is 400
-+ `res.created()`
-+ `res.forbidden()`
-+ `res.negotiate()`
-+ `res.notFound()`
-+ `res.ok()`
-+ `res.serverError()`
-+ `res.unauthorized()`.
++ `res.badRequest(data, config)`
++ `res.created(data, config)`
++ `res.forbidden(data, config)`
++ `res.negotiate(error)`
++ `res.notFound(data, config)`
++ `res.ok(data, config)`
++ `res.serverError(data, config)`
++ `res.unauthorized(data, config)`.
 
 You are able to call each of them from your controller/policy/etc...
 
-### API
+### res.badRequest(data, config)
+
+By default `res.badRequest` respond with HTTP status code 400 and following structure:
+
+```json
+{
+  "code": "E_BAD_REQUEST",
+  "message": "The request cannot be fulfilled due to bad syntax",
+  "data": {}
+}
+```
+
+## API
 
 Each response has the following API (except `res.negotiate()`)
+
+### res.negotiate(error)
