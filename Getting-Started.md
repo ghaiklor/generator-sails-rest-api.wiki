@@ -1,5 +1,3 @@
-Start using generator is very simple.
-
 ## Installing modules
 
 First of all, you need install **yeoman** and **generator-sails-rest-api**:
