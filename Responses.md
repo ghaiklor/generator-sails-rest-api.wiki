@@ -136,7 +136,7 @@ Each of responses has the following API (except **negotiate**):
 
 ## Examples
 
-### Respond with a data
+### Respond with a data and catch error
 
 ```javascript
 // api/controllers/AnyController.js
@@ -162,20 +162,6 @@ module.exports = {
         return [users, {code: 'CUSTOM_CODE', message: 'CUSTOM_MESSAGE'}];
       })
       .spread(res.ok)
-      .catch(res.negotiate);
-  }
-};
-```
-
-### Catch error from the database
-
-```javascript
-// api/controllers/AnyController.js
-module.exports = {
-  index: function(req, res) {
-    User
-      .find()
-      .then(res.ok)
       .catch(res.negotiate);
   }
 };
