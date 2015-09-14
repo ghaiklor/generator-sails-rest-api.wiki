@@ -1,14 +1,14 @@
-## Installing modules
+## Install modules
 
-First of all, you need install **yeoman** and **generator-sails-rest-api**:
+First of all, you need to install **yeoman** and **generator-sails-rest-api**:
 
 ```bash
-npm install -g yo generator-sails-rest-api
+sudo npm install -g yo generator-sails-rest-api
 ```
 
 ## Initiate the generator
 
-Then create project directory and initiate the generator under the project directory:
+You must create your project directory and then initiate the generator under the project directory:
 
 ```bash
 mkdir my-project
@@ -18,16 +18,16 @@ yo sails-rest-api
 
 ## Answer questions
 
-You will be prompted for questions. Answer to those questions that generator is asks and you will get configured Sails project.
+You will be prompted to answer the questions. When you answered to those questions you will get configured Sails project.
 
 ## Running the server
 
-After scaffolding the project you can use this project as before. Just run the `app.js` file and all.
+After project scaffolding you can use it as a simple NodeJS server. Just run the `app.js` file and all.
 
 ```bash
-node app.js
+npm start
 ```
 
 ## Congratulations
 
-Congratulations, you just have setup your first Sails REST API :+1: 
+Congratulations, you have set up your Sails REST API :+1:
