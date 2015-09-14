@@ -1,5 +1,3 @@
-# Responses
-
 ## Quick Overview
 
 We have override default Sails responses so they are fit to REST API needs.
