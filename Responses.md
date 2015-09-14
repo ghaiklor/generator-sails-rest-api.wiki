@@ -19,27 +19,99 @@ Each response will respond with following JSON structure, for instance:
 
 ## Ready-2-Use Responses
 
-We have a few responses with pre-defined HTTP status, code and message already implemented.
+We have a few responses already implemented with predefined HTTP status, code and message.
+This list of the responses contains the following: **badRequest**, **created**, **forbidden**, **negotiate**, **notFound**, **ok**, **serverError**, **unauthorized**.
 
-+ `res.badRequest(data, config)`
-+ `res.created(data, config)`
-+ `res.forbidden(data, config)`
-+ `res.negotiate(error)`
-+ `res.notFound(data, config)`
-+ `res.ok(data, config)`
-+ `res.serverError(data, config)`
-+ `res.unauthorized(data, config)`.
+You are able to call each of them from your controller/policy/etc with calling it from `res` variable. For instance, `res.badRequest()` or `res.ok()`.
 
-You are able to call each of them from your controller/policy/etc...
+### badRequest
 
-### res.badRequest(data, config)
-
-By default `res.badRequest` respond with HTTP status code 400 and following structure:
+By default **badRequest** respond with HTTP status code 400 and following structure:
 
 ```json
 {
   "code": "E_BAD_REQUEST",
   "message": "The request cannot be fulfilled due to bad syntax",
+  "data": {}
+}
+```
+
+### created
+
+By default **created** respond with HTTP status code 201 and following structure:
+
+```json
+{
+  "code": "CREATED",
+  "message": "The request has been fulfilled and resulted in a new resource being created",
+  "data": "<RESOURCE>"
+}
+```
+
+### forbidden
+
+By default **forbidden** respond with HTTP status code 403 and following structure:
+
+```json
+{
+  "code": "E_FORBIDDEN",
+  "message": "User not authorized to perform the operation",
+  "data": {}
+}
+```
+
+### negotiate
+
+This is generic error handler. When you are calling this response at fact it calls appropriate response for given error. Best of all use it in cases when you want to catch the error from database, for instance. A little example of using this response:
+
+```javascript
+User.find().then(res.ok).catch(res.negotiate);
+```
+
+### notFound
+
+By default **notFound** respond with HTTP status code 404 and following structure:
+
+```json
+{
+  "code": "E_NOT_FOUND",
+  "message": "The requested resource could not be found but may be available again in the future",
+  "data": {}
+}
+```
+
+### ok
+
+By default **ok** respond with HTTP status code 200 and following structure:
+
+```json
+{
+  "code": "OK",
+  "message": "Operation is successfully executed",
+  "data": "<RESPONSE>"
+}
+```
+
+### serverError
+
+By default **serverError** respond with HTTP status code 500 and following structure:
+
+```json
+{
+  "code": "E_INTERNAL_SERVER_ERROR",
+  "message": "Something bad happened on the server",
+  "data": {}
+}
+```
+
+### unauthorized
+
+By default **unauthorized** respond with HTTP status code 401 and following structure:
+
+```json
+{
+  "code": "E_UNAUTHORIZED",
+  "message": "Missing or invalid authentication token",
   "data": {}
 }
 ```
