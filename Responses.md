@@ -166,3 +166,16 @@ module.exports = {
   }
 };
 ```
+
+### Call the response directly
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    var myData = {};
+
+    res.badRequest(myData, {code: 'CODE', message: 'MESSAGE'});
+  }
+};
+```
