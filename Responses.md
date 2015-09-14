@@ -136,6 +136,37 @@ Each of responses has the following API (except **negotiate**):
 
 ## Examples
 
+### Respond with a data
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    User
+      .find()
+      .then(res.ok)
+      .catch(res.negotiate);
+  }
+};
+```
+
+### Respond with a custom message
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    User
+      .find()
+      .then(function(users) {
+        return [users, {code: 'CUSTOM_CODE', message: 'CUSTOM_MESSAGE'}];
+      })
+      .spread(res.ok)
+      .catch(res.negotiate);
+  }
+};
+```
+
 ### Catch error from the database
 
 ```javascript
