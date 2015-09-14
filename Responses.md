@@ -132,6 +132,7 @@ Each of responses has the following API (except **negotiate**):
 `error` - {Object} Object that will be parsed via response.
   + `error.code` - {String} Custom `code` in the response;
   + `error.message` - {String} Custom `message` in the response;
+  + `error.root` - {Object} This param can assign more fields to the root of the response;
   + `error.status` - {Number} HTTP status that need to respond;
 
 ## Examples
