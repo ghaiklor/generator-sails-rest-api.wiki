@@ -118,6 +118,34 @@ By default **unauthorized** respond with HTTP status code 401 and following stru
 
 ## API
 
-Each response has the following API (except `res.negotiate()`)
+Each of responses has the following API (except **negotiate**):
 
-### res.negotiate(error)
+`data` - {Array|String|Object} Data that you want to send to `data` in the response;
+
+`config` - {Object} Configuration object for overriding `code`, `message` and `root` in the response;
+  + `config.code` - {String} Custom `code` in the response;
+  + `config.message` - {String} Custom `message` in the response;
+  + `config.root` - {Object} This param can assign more fields to the root of the response;
+
+**negotiate** has a little different API. It have only one argument `error`:
+
+`error` - {Object} Object that will be parsed via response.
+  + `error.code` - {String} Custom `code` in the response;
+  + `error.message` - {String} Custom `message` in the response;
+  + `error.status` - {Number} HTTP status that need to respond;
+
+## Examples
+
+### Catch error from the database
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    User
+      .find()
+      .then(res.ok)
+      .catch(res.negotiate);
+  }
+};
+```
