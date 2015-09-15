@@ -1,9 +1,9 @@
 ## Quick Overview
 
 We have overridden the default Sails responses so they are fit to REST API needs.
-Those responses are located in `api/responses` folder so that you can modify them if you need.
+These responses are located in `api/responses` folder so that you can modify them if you need.
 
-Each response will respond with following JSON structure:
+Each response responds with the following JSON structure:
 
 ```json
 {
@@ -62,7 +62,7 @@ By default **forbidden** respond with HTTP status code 403 and following structu
 
 ### negotiate
 
-This is generic error handler. When you are calling this response at fact it calls appropriate response for given error. Best of all use it in cases when you want to catch the error from database, for instance. A little example of using this response:
+This is generic error handler. When you are calling this response at fact it calls appropriate response for given error. Best of all use it in cases when you want to catch the error from the database, for instance. A little example of using this response:
 
 ```javascript
 User.find().then(res.ok).catch(res.negotiate);
@@ -118,7 +118,7 @@ By default **unauthorized** respond with HTTP status code 401 and following stru
 
 ## API
 
-Each of responses has the following API (except **negotiate**):
+Each of the responses has the following API (except **negotiate**):
 
 `data` - {Array|String|Object} Data that you want to send to `data` in the response;
 
