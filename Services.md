@@ -59,88 +59,160 @@ module.exports = {
 
 ### ImageService
 
+ImageService lets you to work with images. Simple functionality: crop image, resize or get IPTC data from an image.
+
+Example:
+
 ```javascript
 // api/controllers/AnyController.js
 module.exports = {
   index: function(req, res) {
-    
+    ImageService
+      .thumbnail('my-image.jpg')
+      .then(StorageService.upload)
+      .then(res.ok)
+      .catch(res.negotiate)
   }
 };
 ```
 
 ### LocationService
 
+LocationService needs when you are working with addresses and geocodes. It allows to you quickly get geocode from an address or otherwise get address from geocode.
+
+Example:
+
 ```javascript
 // api/controllers/AnyController.js
 module.exports = {
   index: function(req, res) {
-    
+    LocationService
+      .geocode('Kirovohrad, Ukraine')
+      .then(res.ok)
+      .catch(res.negotiate);
   }
 };
 ```
 
 ### MailerService
 
+MailerService sends mails to the specified recipient.
+
+Example:
+
 ```javascript
 // api/controllers/AnyController.js
 module.exports = {
   index: function(req, res) {
-    
+    MailerService
+      .send({
+        to: req.param('to'),
+        text: req.param('text')
+      })
+      .then(res.ok)
+      .catch(res.negotiate);
   }
 };
 ```
 
 ### PaymentService
 
+PaymentService can quickly steal the money from a card :smiley:. Basically, it uses providers like Stripe or BrainTreePayments.
+
+Example:
+
 ```javascript
 // api/controllers/AnyController.js
 module.exports = {
   index: function(req, res) {
-    
+    PaymentService
+      .checkout({
+        amount: req.param('amount'),
+        cardNumber: req.param('cardNumber'),
+        expMonth: req.param('expMonth'),
+        expYear: req.param('expYear'),
+        cvv: req.param('cvv')
+      })
+      .then(res.ok)
+      .catch(res.negotiate);
   }
 };
 ```
 
 ### PusherService
 
+PusherService allows to you send push notification to the phones just with one line of code.
+
+Example:
+
 ```javascript
 // api/controllers/AnyController.js
 module.exports = {
   index: function(req, res) {
-    
+    PusherService.ios
+      .send(['PUSH_TOKEN_1', 'PUSH_TOKEN_2'], {
+        title: req.param('title'),
+        body: req.param('body')
+      })
+      .then(res.ok)
+      .catch(res.negotiate);
   }
 };
 ```
 
 ### SmsService
 
+SmsService is the same as MailerService just sends to the phone numbers.
+
+Example:
+
 ```javascript
 // api/controllers/AnyController.js
 module.exports = {
   index: function(req, res) {
-    
+    SmsService
+      .send({
+        recipient: req.param('phoneNumber'),
+        message: req.param('message')
+      })
+      .then(res.ok)
+      .catch(res.negotiate);
   }
 };
 ```
 
 ### SocialService
 
+SocialService is a simple wrapper around http requests and SDK of social networks. Allows to you grab info from a profile.
+
+Example:
+
 ```javascript
 // api/controllers/AnyController.js
 module.exports = {
   index: function(req, res) {
-    
+    SocialService.facebook
+      .getFriends(req.param('fb_access_token'))
+      .then(res.ok)
+      .catch(res.negotiate);
   }
 };
 ```
 
 ### StorageService
 
+StorageService is responsible for storing files on different providers. It has simple API that allows to you upload files to storages.
+
+Example:
+
 ```javascript
 // api/controllers/AnyController.js
 module.exports = {
   index: function(req, res) {
-    
+    StorageService
+      .upload('<SOURCE>', '<BUCKET>:<KEY>')
+      .then(res.ok)
+      .catch(res.negotiate);
   }
 };
 ```
