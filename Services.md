@@ -1,22 +1,23 @@
 ## Quick Overview
 
-We are facing with a problems with Amazon S3 integration or sending Push Notification to Android\iOS.
-When integrating any provider\service need to read their docs and they are different in each one. So we decided to make re-usable Sails services for these tasks and published to npm.
+We are facing with a problems with Amazon S3 integration or sending Push Notification to Android\iOS very often. When integrating any provider\service you need to read their documentation and this documentation is different in each of them.
 
-Each service has own unified API so when you are moving from Amazon S3 to Google Cloud Storage you don't need to rewrite your project.
+So we decided to make reusable Sails services for these tasks and published them to  the npm.
 
-List with these Sails services contains the following:
+Each service has own unified API so that when you decide to move from Amazon S3 to Google Cloud Storage you don't need to rewrite your project.
 
-+ [CipherService](https://github.com/ghaiklor/sails-service-cipher) (encoding\decoding ciphers)
-+ [HashService](https://github.com/ghaiklor/sails-service-hash) (hashing\comparing hashes from\with plain data)
-+ [ImageService](https://github.com/ghaiklor/sails-service-image) (crop\resize image, read IPTC block)
-+ [LocationService](https://github.com/ghaiklor/sails-service-location) (geocode address and reverse geocoding from coordinates)
-+ [MailerService](https://github.com/ghaiklor/sails-service-mailer) (send mailes)
+List of these Sails services contains the following:
+
++ [CipherService](https://github.com/ghaiklor/sails-service-cipher) (encodes\decodes ciphers)
++ [HashService](https://github.com/ghaiklor/sails-service-hash) (hashes and compares with plain data)
++ [ImageService](https://github.com/ghaiklor/sails-service-image) (crops\resizes image, reads IPTC block)
++ [LocationService](https://github.com/ghaiklor/sails-service-location) (geocoding address and reverse geocoding from coordinates)
++ [MailerService](https://github.com/ghaiklor/sails-service-mailer) (sends mails)
 + [PaymentService](https://github.com/ghaiklor/sails-service-payment) (checkout\refund payments from credit\debit cards)
 + [PusherService](https://github.com/ghaiklor/sails-service-pusher) (sends push notification to Android\iOS)
-+ [SmsService](https://github.com/ghaiklor/sails-service-sms) (sends SMS to phone number)
-+ [SocialService](https://github.com/ghaiklor/sails-service-social) (get info from social network)
-+ [StorageService](https://github.com/ghaiklor/sails-service-storage) (upload\download\remove files from storage)
++ [SmsService](https://github.com/ghaiklor/sails-service-sms) (sends SMS to a phone number)
++ [SocialService](https://github.com/ghaiklor/sails-service-social) (gets info from social networks)
++ [StorageService](https://github.com/ghaiklor/sails-service-storage) (uploads\downloads\removes files from storage)
 
 ## How to use them
 
