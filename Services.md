@@ -1,9 +1,9 @@
 ## Quick Overview
 
-We are often face the problems with Amazon S3 integration or sending Push Notification to the phones.
-So we decided to make re-usable Sails services for these tasks and published to npm.
+We are facing with a problems with Amazon S3 integration or sending Push Notification to Android\iOS.
+When integrating any provider\service need to read their docs and they are different in each one. So we decided to make re-usable Sails services for these tasks and published to npm.
 
-Each service has own unified API and if we want to add support another storage, for instance, we just implement new module that implements unified API.
+Each service has own unified API so when you are moving from Amazon S3 to Google Cloud Storage you don't need to rewrite your project.
 
 List with these Sails services contains the following:
 
@@ -17,3 +17,70 @@ List with these Sails services contains the following:
 + [SmsService](https://github.com/ghaiklor/sails-service-sms) (sends SMS to phone number)
 + [SocialService](https://github.com/ghaiklor/sails-service-social) (get info from social network)
 + [StorageService](https://github.com/ghaiklor/sails-service-storage) (upload\download\remove files from storage)
+
+## How to use them
+
+Each service has own repository (check the links above) where described their API and configuration. All of these services is already included in generator in `api/services` so you can call it right away from your code.
+
+## List of the services
+
+### CipherService
+
+CipherService is helping you to encode\decode ciphers. We are using this service when working with JSON Web Tokens for authenticating users. When user is sign-in we've just call `CipherService.jwt.encodeSync(user.id)`. When JWT goes within request we call `CipherService.jwt.decodeSync(token)` for decoding it and get `user.id` assigned to this token. A little example of using below.
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    jwt.encode('SOME_DATA').then(res.ok).catch(res.negotiate); // Encode SOME_DATA and print to console
+    jwt.decode('SOME_JWT_TOKEN').then(res.ok).catch(res.negotiate); // Decode some token and print to console
+    res.ok(jwt.encodeSync({foo: 'bar'})); // Encode object in sync mode and print to console JWT
+    res.ok(jwt.decodeSync('SOME_JWT_TOKEN')); // Decode JWT and print to console result
+  }
+};
+```
+
+### HashService
+
+```javascript
+```
+
+### ImageService
+
+```javascript
+```
+
+### LocationService
+
+```javascript
+```
+
+### MailerService
+
+```javascript
+```
+
+### PaymentService
+
+```javascript
+```
+
+### PusherService
+
+```javascript
+```
+
+### SmsService
+
+```javascript
+```
+
+### SocialService
+
+```javascript
+```
+
+### StorageService
+
+```javascript
+```
