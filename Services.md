@@ -21,67 +21,126 @@ List of these Sails services contains the following:
 
 ## How to use them
 
-Each service has own repository (check the links above) where described their API and configuration. All of these services is already included in generator in `api/services` so you can call it right away from your code.
+Each service has own repository (check the links above) where describes their API and configuration. All of these services is already included in generator in `api/services` so you can call it right away from your code.
 
 ## List of the services
 
 ### CipherService
 
-CipherService is helping you to encode\decode ciphers. We are using this service when working with JSON Web Tokens for authenticating users. When user is sign-in we've just call `CipherService.jwt.encodeSync(user.id)`. When JWT goes within request we call `CipherService.jwt.decodeSync(token)` for decoding it and get `user.id` assigned to this token. A little example of using below.
+CipherService is helping you to encode\decode ciphers.
+
+We are using this service when working with JSON Web Tokens for authenticating users. When the user logs in the system, we've just call `CipherService.jwt.encodeSync(user.id)` for obtaining JWT. When JWT goes within request we call `CipherService.jwt.decodeSync(token)` for decoding and getting the `user.id` assigned to this token.
+
+Example:
 
 ```javascript
 // api/controllers/AnyController.js
 module.exports = {
   index: function(req, res) {
-    jwt.encode('SOME_DATA').then(res.ok).catch(res.negotiate); // Encode SOME_DATA and print to console
-    jwt.decode('SOME_JWT_TOKEN').then(res.ok).catch(res.negotiate); // Decode some token and print to console
-    res.ok(jwt.encodeSync({foo: 'bar'})); // Encode object in sync mode and print to console JWT
-    res.ok(jwt.decodeSync('SOME_JWT_TOKEN')); // Decode JWT and print to console result
+    CipherService.jwt.encode(req.param('data')).then(res.ok).catch(res.negotiate);
   }
 };
 ```
 
 ### HashService
 
+HashService is helpful for hashing\comparing passwords.
+
+Example:
+
 ```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    HashService.bcrypt.hash(req.param('password')).then(res.ok).catch(res.negotiate);
+  }
+};
 ```
 
 ### ImageService
 
 ```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    
+  }
+};
 ```
 
 ### LocationService
 
 ```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    
+  }
+};
 ```
 
 ### MailerService
 
 ```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    
+  }
+};
 ```
 
 ### PaymentService
 
 ```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    
+  }
+};
 ```
 
 ### PusherService
 
 ```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    
+  }
+};
 ```
 
 ### SmsService
 
 ```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    
+  }
+};
 ```
 
 ### SocialService
 
 ```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    
+  }
+};
 ```
 
 ### StorageService
 
 ```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    
+  }
+};
 ```
