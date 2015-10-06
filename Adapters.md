@@ -18,7 +18,7 @@ There is 2 ways to run the generator.
 yo sails-rest-api:adapters
 ```
 
-2) It will be run within main sails-rest-api generator:
+2) Or, within main sails-rest-api generator:
 
 ```shell
 yo sails-rest-api
