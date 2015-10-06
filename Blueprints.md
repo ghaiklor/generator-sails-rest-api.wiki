@@ -24,4 +24,8 @@ yo sails-rest-api
 
 *You still can use default blueprints with option `--use-default` in `sails-rest-api:blueprints` generator.*
 
+## Overridden blueprints
+
+### add (POST /:model/:id/:attribute/:childId)
+
 ## Default blueprints
