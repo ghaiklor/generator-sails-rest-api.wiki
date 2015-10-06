@@ -89,6 +89,69 @@ GET /tickets?fields=id,title # Get all tickets only with `id` and `title` fields
 GET /tickets?fields=id,title&populate=comments # Get all tickets only with `id`, `title` and populated `comments` fields
 ```
 
+### findOne
+
+*GET /:model/:id*
+
+An API call to find and return a single model instance from the data adapter using the specified id.
+
+All the modified logic from `find` blueprint applies here too.
+
+Examples of API call:
+
+```shell
+GET /tickets/12 # Get ticket #12 from database
+GET /tickets/12?fields=id,title # Get ticket #12 only with `id` and `title` fields
+GET /tickets/12?fields=id,title&populate=comments # Get ticket #12 only with `id`, `title` and populated `comments` fields
+```
+
+### populate
+
+*GET /:model/:parentId/:relation/:id*
+
+Expand response with populated data from relations in models.
+
+This blueprint is **not overridden**. We are using default blueprint from Sails.
+
+Examples of API call:
+
+```shell
+GET /tickets/12/comments # Get all comments that assigned to ticket #12
+GET /tickets/12/comments/15 # Get comment #15 that assigned to ticket #12
+```
+
+### remove
+
+*DELETE /:model/:parentId/:collectionAttr/:id*
+
+Removes associated record from collection.
+
+This blueprint is **not overridden**. We are using default blueprint from Sails.
+
+Example of API call:
+
+```shell
+DELETE /tickets/12/comments/15 # Remove comment #15 that assigned to ticket #12
+```
+
+### update
+
+*PUT /:model/:id*
+
+An API call to update a model instance with the specified `id`, treating the other unbound parameters as attributes.
+
+Blueprint was modified exactly as `create` and `destroy` blueprints.
+
+Example of API call:
+
+```shell
+PUT /tickets/12 # Update ticket #12 with new information
+```
+
 ## Default blueprints
 
-*You still can use default blueprints with option `--use-default` in `sails-rest-api:blueprints` generator.*
+You still can use default blueprints, if you wish. For that you need to provide option `--use-default` in `sails-rest-api:blueprints` generator.
+
+```shell
+yo sails-rest-api:blueprints --use-default
+```
