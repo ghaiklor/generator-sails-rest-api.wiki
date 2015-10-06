@@ -36,7 +36,6 @@ Example of API call:
 
 ```shell
 POST /tickets/12/comments # Create new comment for specified ticket
-PUT /tickets/12/comments/15 # Update existing comment for specified ticket
 ```
 
 ### create
