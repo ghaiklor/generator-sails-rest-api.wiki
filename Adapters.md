@@ -10,6 +10,16 @@ But, we still hold the folder `api/adapters` if you want to write your own adapt
 
 ## Running
 
+There is 2 ways to run the generator.
+
+1) You can run adapters' generator independently:
+
 ```shell
 yo sails-rest-api:adapters
+```
+
+2) It will be run within main sails-rest-api generator:
+
+```shell
+yo sails-rest-api
 ```
