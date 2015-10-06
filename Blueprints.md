@@ -53,6 +53,42 @@ Example of API call:
 POST /tickets # Create new ticket
 ```
 
+### destroy
+
+*DELETE /:model/:id*
+
+Destroys the single model instance with the specified `id` from the data adapter for the given model if it exists.
+
+Blueprint was modified exactly as `create`.
+
+Example of API call:
+
+```shell
+DELETE /tickets/12 # Remove ticket #12 from database
+```
+
+### find
+
+*GET /:model*
+
+An API call to find and return model instances from the data adapter using the specified criteria.
+
+`find` blueprint contains a lot of fixes.
+
+First of all, it optimises select data from database based on required fields and populates only associations, that you really need to populate. It mixins metadata in the root of a response also, so you know total count of records, criteria, current page, etc...
+
+Examples of API call:
+
+```shell
+GET /tickets # Find all the tickets in database
+GET /tickets?state=open # Get only open tickets
+GET /tickets?state=open&limit=10 # Get 10 open tickets
+GET /tickets?state=open&limit=10&page=4 # Get 10 tickets starting from page #4
+GET /tickets?state=open&limit=10&page=4&sort=updatedAt # Get 10 tickets starting from page #4 and sorted
+GET /tickets?fields=id,title # Get all tickets only with `id` and `title` fields
+GET /tickets?fields=id,title&populate=comments # Get all tickets only with `id`, `title` and populated `comments` fields
+```
+
 ## Default blueprints
 
 *You still can use default blueprints with option `--use-default` in `sails-rest-api:blueprints` generator.*
