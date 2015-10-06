@@ -6,6 +6,22 @@ Sails has an amazing feature which is called blueprints.
 
 But it has a few bugs, so that we decided to override blueprints with ours and fix them.
 
+## Running
+
+There is 2 ways:
+
+1) You can run it independently:
+
+```shell
+yo sails-rest-api:blueprints
+```
+
+2) Or, within main sails-rest-api generator:
+
+```shell
+yo sails-rest-api
+```
+
 *You still can use default blueprints with option `--use-default` in `sails-rest-api:blueprints` generator.*
 
 ## Default blueprints
