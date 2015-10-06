@@ -7,3 +7,9 @@ What is that, adapters?
 At the current moment, Sails has a lot of community adapters so there are no reasons to change or add something.
 
 But, we still hold the folder `api/adapters` if you want to write your own adapter.
+
+## Running
+
+```shell
+yo sails-rest-api:adapters
+```
