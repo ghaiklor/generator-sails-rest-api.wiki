@@ -65,6 +65,16 @@ We're using memory adapter for fixtures and drop them when tests are running. Fo
 
 ### blueprints
 
+Blueprints is configured to work great with REST API routes. Here is the list what've done:
+
+- All controller's actions is automatically binds to GET, POST, PUT and DELETE methods;
+- REST methods are automatically binds to `find`, `findOne`, `create`, `update` and `destroy` actions in your controller;
+- Prefix `/v1` for all routes;
+- Enabled pluralized form, so that model `User` binds to route `/users`;
+- Populate is disabled by default in terms of optimisation (until fields will be explicitly set with request);
+- Disabled `autoWatch` because we don't need that (stateless API);
+- Default limit of records in the response is 20;
+
 ### bootstrap
 
 ### connections
