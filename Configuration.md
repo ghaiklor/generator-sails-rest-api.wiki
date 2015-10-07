@@ -77,22 +77,53 @@ Blueprints is configured to work great with REST API routes. Here is the list wh
 
 ### bootstrap
 
+Bootstrap function is not modified.
+
 ### connections
+
+Connections configuration file was modified with dictionary of all popular adapters. You don't need to remember all the properties for adapters' configuration.
 
 ### cors
 
-### cron
+CORS allows to you make requests from client-side JavaScript. By default, it's disabled, but you can enable it if you wish.
 
 ### errors
 
+We've added this configuration because we faced the issues with respond detailed message to client. This file is contains custom error codes for API that are available via `sails.config.errors.USER_NOT_FOUND`, for instance.
+
+This configuration file can be expanded with yours error codes and provide consistent error codes to the client.
+
 ### globals
+
+By default, Sails has enabled all the globals. We've changed that and we have following globals now:
+
+- lodash and async is disabled (Sails is using old lodash version and async can be replaced with bluebird/Q);
+- sails, services and models is exposed to the global context;
 
 ### http
 
+HTTP configuration file has a lot of changes. Here is the list:
+
+- Default port is 3000;
+- It has `ssl` property now, so that you know where you can configure SSL connection;
+- Added `serverOptions` property, if you want to send specific options to `http(s).createServer` method;
+- Added `customMiddleware` function that allows to you include specific middleware;
+- Body parser was changed to expressjs/body-parser;
+- Added `keepAlive` middleware that keep all connections alive;
+- Optimize order of middleware and removed unused;
+
 ### log
+
+This file is untouched. If you want to use more specific logger tools, check out `sails-rest-api:logger` generator;
 
 ### models
 
+Models is also untouched. `migrate` property is set to `alter`.
+
 ### policies
 
+Policies configuration file is empty and untouched.
+
 ### routes
+
+The same applies to routes configuration. All the routes binds automatically thanks to blueprints.
