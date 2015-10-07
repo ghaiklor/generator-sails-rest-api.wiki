@@ -108,6 +108,7 @@ HTTP configuration file has a lot of changes. Here is the list:
 - It has `ssl` property now, so that you know where you can configure SSL connection;
 - Added `serverOptions` property, if you want to send specific options to `http(s).createServer` method;
 - Added `customMiddleware` function that allows to you include specific middleware;
+- Added `bodyParser` property where you can override default body parser;
 - Added `keepAlive` middleware that keep all connections alive;
 - Optimize order of middleware and removed unused;
 
