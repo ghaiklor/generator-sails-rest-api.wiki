@@ -6,7 +6,7 @@ Sails supports easy maintainable configuration.
 
 We have a lot of REST APIs built with Sails, so that we know the better configuration than provided by default.
 
-## Environment configuration
+## Environment Configuration
 
 ### Development
 
@@ -60,3 +60,29 @@ export default {
 ```
 
 We're using memory adapter for fixtures and drop them when tests are running. Following from that, we always have clean database for tests.
+
+## Configuration Files
+
+### blueprints
+
+### bootstrap
+
+### connections
+
+### cors
+
+### cron
+
+### errors
+
+### globals
+
+### http
+
+### log
+
+### models
+
+### policies
+
+### routes
