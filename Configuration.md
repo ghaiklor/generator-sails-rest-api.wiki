@@ -2,7 +2,7 @@
 
 Sails supports easy maintainable configuration.
 
-> Sails apps can be configured programmatically, by specifying environment variables or command-line arguments, by changing the local or global `.sailsrc` files, or (most commonly) using the boilerplate configuration files conventionally located in the `config/folder` of new projects. The authoritative, merged-together configuration used in your app is available at runtime on the sails global as `sails.config`.
+> Sails apps can be configured programmatically, by specifying environment variables or command-line arguments, by changing the local or global `.sailsrc` files, or (most commonly) using the boilerplate configuration files conventionally located in the `config/` folder of new projects. The authoritative, merged-together configuration used in your app is available at runtime on the sails global as `sails.config`.
 
 We have a lot of REST APIs built with Sails, so that we know the better configuration than provided by default.
 
