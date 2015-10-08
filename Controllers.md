@@ -35,4 +35,12 @@ Example of API call:
 
 ```shell
 GET /v1/search?q=text # Find all models and records where `text` is exists
-``` 
+```
+
+## Scaffolding Controllers
+
+You can scaffold custom controllers. Just call `sails-rest-api:controllers` generator with `--controllers` option and provide the list of controllers' names (comma-separated).
+
+```shell
+yo sails-rest-api:controllers --controllers Ping,Ticket,Comment
+```
