@@ -6,6 +6,23 @@ Sails supports easy maintainable configuration.
 
 We have a lot of REST APIs built with Sails, so that we know the better configuration than provided by default.
 
+## Running
+
+There is 2 ways how you can run the generator:
+
+1) Using the sub-generator:
+
+```shell
+yo sails-rest-api:config
+yo sails-rest-api:config --help # Prints out all the options that you can provide
+```
+
+2) Or, via main generator in interactive mode:
+
+```shell
+yo sails-rest-api
+```
+
 ## Environment Configuration
 
 ### Development
