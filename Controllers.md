@@ -27,6 +27,12 @@ yo sails-rest-api
 
 We've added simple `PingController` so you can test if you Sails application is live.
 
+Example of API call:
+
+```shell
+GET /v1/ping
+```
+
 ### SearchController
 
 Also added `SearchController` that allows to you make full-text searching within your records.
