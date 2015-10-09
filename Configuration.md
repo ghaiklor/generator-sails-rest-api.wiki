@@ -8,19 +8,9 @@ We have a lot of REST APIs built with Sails, so that we know the better configur
 
 ## Running
 
-There is 2 ways how you can run the generator:
-
-1) Using the sub-generator:
-
 ```shell
 yo sails-rest-api:config
 yo sails-rest-api:config --help # Prints out all the options that you can provide
-```
-
-2) Or, via main generator in interactive mode:
-
-```shell
-yo sails-rest-api
 ```
 
 ## Environment Configuration
@@ -129,17 +119,9 @@ HTTP configuration file has a lot of changes. Here is the list:
 - Added `keepAlive` middleware that keep all connections alive;
 - Optimize order of middleware and removed unused;
 
-### log
-
-This file is untouched. If you want to use more specific logger tools, check out `sails-rest-api:logger` generator;
-
 ### models
 
 Models is also untouched. `migrate` property is set to `alter`.
-
-### policies
-
-Policies configuration file is empty and untouched.
 
 ### routes
 
