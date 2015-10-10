@@ -13,6 +13,12 @@ yo sails-rest-api:config
 yo sails-rest-api:config --help # Prints out all the options that you can provide
 ```
 
+Here is a little example, how you can generate configuration with PostgreSQL database and credentials to it:
+
+```shell
+yo sails-rest-api:config --database-adapter PostgreSQL --database-host db.project.com --database-name db-name --database-username secure --database-password password
+```
+
 ## Environment Configuration
 
 ### Development
