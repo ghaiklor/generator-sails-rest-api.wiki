@@ -107,6 +107,24 @@ By default, Sails has enabled all the globals. We've changed that and we have fo
 - lodash and async is disabled (Sails is using old lodash version and async can be replaced with bluebird/Q);
 - sails, services and models is exposed to the global context;
 
+### hooks
+
+Hooks configuration is simple. We've disabled unused parts of Sails:
+
+```javascript
+export default {
+  hooks: {
+    csrf: false,
+    grunt: false,
+    i18n: false,
+    pubsub: false,
+    session: false,
+    sockets: false,
+    views: false
+  }
+}
+```
+
 ### http
 
 HTTP configuration file has a lot of changes. Here is the list:
