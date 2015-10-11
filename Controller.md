@@ -7,21 +7,21 @@ We didn't change anything here, just added few controllers and simplify their sc
 ## Running
 
 ```shell
-yo sails-rest-api:controller
+yo sails-rest-api:controller Ticket custom,actions,here
 yo sails-rest-api:controller --help # Get help and all possible options\arguments
 ```
 
-Example how to scaffold new controller:
-
-```shell
-yo sails-rest-api:controller Ticket custom,actions,separated-with-comma
-```
-
-## List of Predefined Controllers
+## List of predefined Controllers
 
 ### PingController
 
-We've added simple `PingController` so you can test if you Sails application is live.
+We've added simple `PingController` so you can test if your Sails application is live.
+
+For scaffold this controller just call generator with `Ping` argument:
+
+```shell
+yo sails-rest-api:controller Ping
+```
 
 Example of API call:
 
@@ -33,16 +33,12 @@ GET /v1/ping
 
 Also added `SearchController` that allows to you make full-text searching within your records.
 
+```shell
+yo sails-rest-api:controller Search
+```
+
 Example of API call:
 
 ```shell
 GET /v1/search?q=text # Find all models and records where `text` is exists
-```
-
-## Scaffolding Controllers
-
-You can scaffold custom controllers. Just call `sails-rest-api:controllers` generator with `--controllers` option and provide the list of controllers' names (comma-separated).
-
-```shell
-yo sails-rest-api:controllers --controllers Ping,Ticket,Comment
 ```
