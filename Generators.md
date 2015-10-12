@@ -1,4 +1,4 @@
-## Adapters
+## Adapter
 
 ### Quick Overview
 
@@ -6,12 +6,13 @@
 
 At the current moment, Sails has a lot of community adapters so there are no reasons to change or add something.
 
-But, we still hold the folder `api/adapters` if you want to write your own adapter.
+But, you still can scaffold adapter if you want to write your own.
 
 ### Running
 
 ```shell
-yo sails-rest-api:adapters
+yo sails-rest-api:adapter Amazing # Scaffolds AmazingAdapter in api/adapters folder
+yo sails-rest-api:adapter --help # Prints usage info
 ```
 
 ## Blueprints
