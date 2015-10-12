@@ -6,16 +6,6 @@ We change nothing here, just scaffolding the structure.
 
 ## Running
 
-You can run generator in 2 ways.
-
-1) Calling the sub-generator:
-
 ```shell
-yo sails-rest-api:policies
-```
-
-2) Or, calling from the main generator:
-
-```shell
-yo sails-rest-api
+yo sails-rest-api:policy isPolicy
 ```
