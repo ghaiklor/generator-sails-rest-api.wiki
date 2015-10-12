@@ -396,3 +396,476 @@ export default {
 ```
 
 For more documentation you can refer to [sails-hook-cron](https://github.com/ghaiklor/sails-hook-cron#readme) repository.
+
+## Hook
+
+### Quick Overview
+
+> A hook is a Node module that adds functionality to the Sails core. The hook specification defines the requirements a module must meet for Sails to be able to import its code and make the new functionality available. Because they can be saved separately from the core, hooks allow Sails code to be shared between apps and developers without having to modify the framework.
+
+We've implemented some hooks and improved custom hooks scaffolding.
+
+### Running
+
+```shell
+yo sails-rest-api:hook name
+```
+
+### Hooks List
+
+#### Pluralize
+
+This hook checks, if Model has assigned Controller (with the same name) then we pluralize route to it. Otherwise, it remains the same.
+
+```shell
+yo sails-rest-api:hook pluralize
+```
+
+## Logger
+
+### Quick Overview
+
+Sails has a nice logger, but if you want to configure it with support of writing it to files, for instance, you will faced the problems.
+
+This generator helps you to configure logging tools in a Sails application.
+
+### Running
+
+```shell
+yo sails-rest-api:logger
+```
+
+## Model
+
+### Quick Overview
+
+> A model represents a collection of structured data, usually corresponding to a single table or collection in a database. Models are usually defined by creating a file in an app's `api/models/` folder.
+
+We do nothing here, just scaffolds the structure for tests and api.
+
+### Running
+
+```shell
+yo sails-rest-api:model Ticket
+yo sails-rest-api:model --help # Help in usage
+```
+
+## Policy
+
+### Quick Overview
+
+> Policies in Sails are versatile tools for authorization and access control - they let you allow or deny access to your controllers down to a fine level of granularity. For example, if you were building Dropbox, before letting a user upload a file to a folder, you might check that she `isAuthenticated`, then ensure that she `canWrite` (has write permissions on the folder.) Finally, you'd want to check that the folder she's uploading into `hasEnoughSpace`.
+
+We change nothing here, just scaffolding the structure.
+
+### Running
+
+```shell
+yo sails-rest-api:policy isPolicy
+```
+
+## Responses
+
+### Quick Overview
+
+We have overridden the default Sails responses so they are fit to REST API needs.
+These responses are located in `api/responses` folder so that you can modify them if you need.
+
+Each response responds with the following JSON structure:
+
+```json
+{
+  "code": "OK",
+  "message": "Operation is successfully executed",
+  "data": [{}, {}, {}]
+}
+```
+
++ `code` contains constant that identify status of the response. For instance `OK` or `E_BAD_REQUEST`;
++ `message` contains detailed message what exactly was happened on the server;
++ `data` contains result of the response, for instance array of records;
+
+### Ready-2-Use Responses
+
+We have a few responses already implemented with predefined HTTP status, code and message.
+This list of the responses contains the following: **badRequest**, **created**, **forbidden**, **negotiate**, **notFound**, **ok**, **serverError**, **unauthorized**.
+
+You are able to call each of them from your controller/policy/etc with calling it from `res` variable. For instance, `res.badRequest()` or `res.ok()`.
+
+#### badRequest
+
+By default **badRequest** respond with HTTP status code 400 and following structure:
+
+```json
+{
+  "code": "E_BAD_REQUEST",
+  "message": "The request cannot be fulfilled due to bad syntax",
+  "data": {}
+}
+```
+
+#### created
+
+By default **created** respond with HTTP status code 201 and following structure:
+
+```json
+{
+  "code": "CREATED",
+  "message": "The request has been fulfilled and resulted in a new resource being created",
+  "data": "<RESOURCE>"
+}
+```
+
+#### forbidden
+
+By default **forbidden** respond with HTTP status code 403 and following structure:
+
+```json
+{
+  "code": "E_FORBIDDEN",
+  "message": "User not authorized to perform the operation",
+  "data": {}
+}
+```
+
+#### negotiate
+
+This is generic error handler. When you are calling this response at fact it calls appropriate response for given error. Best of all use it in cases when you want to catch the error from the database, for instance. A little example of using this response:
+
+```javascript
+User.find().then(res.ok).catch(res.negotiate);
+```
+
+#### notFound
+
+By default **notFound** respond with HTTP status code 404 and following structure:
+
+```json
+{
+  "code": "E_NOT_FOUND",
+  "message": "The requested resource could not be found but may be available again in the future",
+  "data": {}
+}
+```
+
+#### ok
+
+By default **ok** respond with HTTP status code 200 and following structure:
+
+```json
+{
+  "code": "OK",
+  "message": "Operation is successfully executed",
+  "data": "<RESPONSE>"
+}
+```
+
+#### serverError
+
+By default **serverError** respond with HTTP status code 500 and following structure:
+
+```json
+{
+  "code": "E_INTERNAL_SERVER_ERROR",
+  "message": "Something bad happened on the server",
+  "data": {}
+}
+```
+
+#### unauthorized
+
+By default **unauthorized** respond with HTTP status code 401 and following structure:
+
+```json
+{
+  "code": "E_UNAUTHORIZED",
+  "message": "Missing or invalid authentication token",
+  "data": {}
+}
+```
+
+### API
+
+Each of the responses has the following API (except **negotiate**):
+
+`data` - {Array|String|Object} Data that you want to send to `data` in the response;
+
+`config` - {Object} Configuration object for overriding `code`, `message` and `root` in the response;
+  + `config.code` - {String} Custom `code` in the response;
+  + `config.message` - {String} Custom `message` in the response;
+  + `config.root` - {Object} This param can assign more fields to the root of the response;
+
+**negotiate** has a little different API. It have only one argument `error`:
+
+`error` - {Object} Object that will be parsed via response.
+  + `error.code` - {String} Custom `code` in the response;
+  + `error.message` - {String} Custom `message` in the response;
+  + `error.root` - {Object} This param can assign more fields to the root of the response;
+  + `error.status` - {Number} HTTP status that need to respond;
+
+### Examples
+
+#### Respond with a data and catch error
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    User
+      .find()
+      .then(res.ok)
+      .catch(res.negotiate);
+  }
+};
+```
+
+#### Respond with a custom message
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    User
+      .find()
+      .then(function(users) {
+        return [users, {code: 'CUSTOM_CODE', message: 'CUSTOM_MESSAGE'}];
+      })
+      .spread(res.ok)
+      .catch(res.negotiate);
+  }
+};
+```
+
+#### Call the response directly
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    var myData = {};
+
+    res.badRequest(myData, {code: 'CODE', message: 'MESSAGE'});
+  }
+};
+```
+
+## Services
+
+### Quick Overview
+
+We are facing with a problems with Amazon S3 integration or sending Push Notification to Android\iOS very often. When integrating any provider\service you need to read their documentation and this documentation is different in each of them.
+
+So we decided to make reusable Sails services for these tasks and published them to  the npm.
+
+Each service has own unified API so that when you decide to move from Amazon S3 to Google Cloud Storage you don't need to rewrite your project.
+
+List of these Sails services contains the following:
+
++ [CipherService](https://github.com/ghaiklor/sails-service-cipher) (encodes\decodes ciphers)
++ [HashService](https://github.com/ghaiklor/sails-service-hash) (hashes and compares with plain data)
++ [ImageService](https://github.com/ghaiklor/sails-service-image) (crops\resizes image, reads IPTC block)
++ [LocationService](https://github.com/ghaiklor/sails-service-location) (geocoding address and reverse geocoding from coordinates)
++ [MailerService](https://github.com/ghaiklor/sails-service-mailer) (sends mails)
++ [PaymentService](https://github.com/ghaiklor/sails-service-payment) (checkout\refund payments from credit\debit cards)
++ [PusherService](https://github.com/ghaiklor/sails-service-pusher) (sends push notification to Android\iOS)
++ [SmsService](https://github.com/ghaiklor/sails-service-sms) (sends SMS to a phone number)
++ [SocialService](https://github.com/ghaiklor/sails-service-social) (gets info from social networks)
++ [StorageService](https://github.com/ghaiklor/sails-service-storage) (uploads\downloads\removes files from storage)
+
+### How to use them
+
+Each service has own repository (check the links above) where describes their API and configuration. All of these services is already included in generator in `api/services` so you can call it right away from your code.
+
+### List of the services
+
+#### CipherService
+
+CipherService is helping you to encode\decode ciphers.
+
+We are using this service when working with JSON Web Tokens for authenticating users. When the user logs in the system, we've just call `CipherService.jwt.encodeSync(user.id)` for obtaining JWT. When JWT goes within request we call `CipherService.jwt.decodeSync(token)` for decoding and getting the `user.id` assigned to this token.
+
+Example:
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    CipherService.jwt.encode(req.param('data')).then(res.ok).catch(res.negotiate);
+  }
+};
+```
+
+#### HashService
+
+HashService is helpful for hashing\comparing passwords.
+
+Example:
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    HashService.bcrypt.hash(req.param('password')).then(res.ok).catch(res.negotiate);
+  }
+};
+```
+
+#### ImageService
+
+ImageService lets you to work with images. Simple functionality: crop image, resize or get IPTC data from an image.
+
+Example:
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    ImageService
+      .thumbnail('my-image.jpg')
+      .then(StorageService.upload)
+      .then(res.ok)
+      .catch(res.negotiate)
+  }
+};
+```
+
+#### LocationService
+
+LocationService needs when you are working with addresses and geocodes. It allows to you quickly get geocode from an address or otherwise get address from geocode.
+
+Example:
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    LocationService
+      .geocode('Kirovohrad, Ukraine')
+      .then(res.ok)
+      .catch(res.negotiate);
+  }
+};
+```
+
+#### MailerService
+
+MailerService sends mails to the specified recipient.
+
+Example:
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    MailerService
+      .send({
+        to: req.param('to'),
+        text: req.param('text')
+      })
+      .then(res.ok)
+      .catch(res.negotiate);
+  }
+};
+```
+
+#### PaymentService
+
+PaymentService can quickly steal the money from a card :smiley:. Basically, it uses providers like Stripe or BrainTreePayments.
+
+Example:
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    PaymentService
+      .checkout({
+        amount: req.param('amount'),
+        cardNumber: req.param('cardNumber'),
+        expMonth: req.param('expMonth'),
+        expYear: req.param('expYear'),
+        cvv: req.param('cvv')
+      })
+      .then(res.ok)
+      .catch(res.negotiate);
+  }
+};
+```
+
+#### PusherService
+
+PusherService allows to you send push notification to the phones just with one line of code.
+
+Example:
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    PusherService.ios
+      .send(['PUSH_TOKEN_1', 'PUSH_TOKEN_2'], {
+        title: req.param('title'),
+        body: req.param('body')
+      })
+      .then(res.ok)
+      .catch(res.negotiate);
+  }
+};
+```
+
+#### SmsService
+
+SmsService is the same as MailerService just sends to the phone numbers.
+
+Example:
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    SmsService
+      .send({
+        recipient: req.param('phoneNumber'),
+        message: req.param('message')
+      })
+      .then(res.ok)
+      .catch(res.negotiate);
+  }
+};
+```
+
+#### SocialService
+
+SocialService is a simple wrapper around http requests and SDK of social networks. Allows to you grab info from a profile.
+
+Example:
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    SocialService.facebook
+      .getFriends(req.param('fb_access_token'))
+      .then(res.ok)
+      .catch(res.negotiate);
+  }
+};
+```
+
+#### StorageService
+
+StorageService is responsible for storing files on different providers. It has simple API that allows to you upload files to storages.
+
+Example:
+
+```javascript
+// api/controllers/AnyController.js
+module.exports = {
+  index: function(req, res) {
+    StorageService
+      .upload('<SOURCE>', '<BUCKET>:<KEY>')
+      .then(res.ok)
+      .catch(res.negotiate);
+  }
+};
+```
