@@ -28,7 +28,8 @@ But it has a few bugs, so that we decided to override blueprints and fix them.
 ### Running
 
 ```shell
-yo sails-rest-api:blueprints
+yo sails-rest-api:blueprints # Scaffolds new blueprints, that we've overridden
+yo sails-rest-api:blueprints --use-default # Change back to default blueprints
 ```
 
 ### Blueprints List
@@ -154,14 +155,6 @@ Example of API call:
 
 ```shell
 PUT /tickets/12 # Update ticket #12 with new information
-```
-
-### Default blueprints
-
-You still can use default blueprints, if you wish. For that you need to provide option `--use-default` in `sails-rest-api:blueprints` generator.
-
-```shell
-yo sails-rest-api:blueprints --use-default
 ```
 
 ## Configuration
