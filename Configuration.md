@@ -115,7 +115,7 @@ By default, Sails has enabled all the globals. We've changed that and we have fo
 
 ### hooks
 
-Hooks configuration is simple. We've disabled unused parts of Sails:
+Hooks configuration is simple. We've disabled unused parts of Sails in `.sailsrc` file and test environment:
 
 ```javascript
 export default {
