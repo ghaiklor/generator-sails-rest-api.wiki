@@ -170,14 +170,20 @@ We have a lot of REST APIs built with Sails, so that we know the better configur
 ### Running
 
 ```shell
-yo sails-rest-api:config
-yo sails-rest-api:config --help # Prints out all the options that you can provide
+yo sails-rest-api:config # Scaffolds default configuration
+yo sails-rest-api:config --help # Prints out usage help
 ```
 
 Here is a little example, how you can generate configuration with PostgreSQL database and credentials to it:
 
 ```shell
 yo sails-rest-api:config --database-adapter PostgreSQL --database-host db.project.com --database-name db-name --database-username secure --database-password password
+```
+
+Or, how you can configure DynamoDB support in your project:
+
+```shell
+yo sails-rest-api:config --database-adapter DynamoDB --dynamo-access-key-id ACCESS_KEY_ID --dynamo-secret-access-key SECRET_ACCESS_KEY --dynamo-region us-west-1
 ```
 
 ### Environment Configuration
