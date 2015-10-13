@@ -329,17 +329,19 @@ We didn't change anything here, just added few controllers and simplify their sc
 ### Running
 
 ```shell
-yo sails-rest-api:controller Ticket custom,actions,here
+yo sails-rest-api:controller Ticket create find # Scaffolds TicketController with 2 actions: `create` and `find`
 yo sails-rest-api:controller --help # Get help and all possible options\arguments
 ```
 
-### List of predefined Controllers
+### List of Controllers
+
+This list contains predefined controllers that we've implemented.
 
 #### PingController
 
-We've added simple `PingController` so you can test if your Sails application is live.
+`PingController` tests if your Sails application is live.
 
-For scaffold this controller just call generator with `Ping` argument:
+For scaffolding this controller just call generator with `Ping` argument:
 
 ```shell
 yo sails-rest-api:controller Ping
