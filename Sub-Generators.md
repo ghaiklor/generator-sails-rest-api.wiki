@@ -379,19 +379,19 @@ You can easily add this feature into your existing application just calling sub-
 
 ```shell
 yo sails-rest-api:cron # With empty cron jobs
-yo sails-rest-api:cron --jobs firstJob,secondJob # With two jobs named accordingly
+yo sails-rest-api:cron firstJob secondJob # With two jobs named accordingly
 ```
 
 ### Configuration
 
-When cron jobs is scaffolded you just need to update `schedule` and `onTick` methods.
+When cron's configuration is scaffolded you just need to update `schedule` and `onTick` methods.
 
 ```javascript
 export default {
   cron: {
     firstJob: {
       schedule: '* * 3 * * *',
-      onTick: () => AnySailsService.doSomething
+      onTick: AnySailsService.doSomething
     }
   }
 };
