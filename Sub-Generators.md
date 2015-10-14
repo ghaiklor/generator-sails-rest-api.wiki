@@ -268,6 +268,11 @@ Connections configuration file was modified with dictionary of all popular adapt
 
 CORS allows to you make requests from client-side JavaScript. By default, it's disabled, but you can enable it if you wish.
 
+```shell
+yo sails-rest-api:config --cron # Enables cron by default
+yo sails-rest-api:config --no-cron # Disables cron by default
+```
+
 #### errors
 
 We've added this configuration because we faced the issues with respond detailed message to client. This file is contains custom error codes for API that are available via `sails.config.errors.USER_NOT_FOUND`, for instance.
