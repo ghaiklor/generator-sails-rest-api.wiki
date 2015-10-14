@@ -477,7 +477,7 @@ yo sails-rest-api:policy isAdmin # Scaffolds a new policy with isAdmin as a name
 yo sails-rest-api:policy --help # Prints out usage info
 ```
 
-## Responses
+## Response
 
 ### Quick Overview
 
