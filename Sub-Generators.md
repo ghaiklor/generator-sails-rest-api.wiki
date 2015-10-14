@@ -410,10 +410,13 @@ We've implemented some hooks and improved custom hooks scaffolding.
 ### Running
 
 ```shell
-yo sails-rest-api:hook name
+yo sails-rest-api:hook MyHookName # Generates custom hook with MyHookNameHook name
+yo sails-rest-api:hook --help # Prints out usage info
 ```
 
 ### Hooks List
+
+We have additional hooks implemented right from the box.
 
 #### Pluralize
 
