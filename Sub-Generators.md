@@ -473,7 +473,8 @@ We change nothing here, just scaffolding the structure.
 ### Running
 
 ```shell
-yo sails-rest-api:policy isPolicy
+yo sails-rest-api:policy isAdmin # Scaffolds a new policy with isAdmin as a name
+yo sails-rest-api:policy --help # Prints out usage info
 ```
 
 ## Responses
