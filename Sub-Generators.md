@@ -457,7 +457,8 @@ We do nothing here, just scaffolds the structure for tests and api.
 ### Running
 
 ```shell
-yo sails-rest-api:model Ticket
+yo sails-rest-api:model Ticket # Scaffold Ticket model with REST interface
+yo sails-rest-api:model --no-rest Ticket # Scaffolds Ticket model without REST interface
 yo sails-rest-api:model --help # Help in usage
 ```
 
