@@ -29,7 +29,8 @@ But it has a few bugs, so that we decided to override blueprints and fix them.
 
 ```shell
 yo sails-rest-api:blueprints # Scaffolds new blueprints, that we've overridden
-yo sails-rest-api:blueprints --use-default # Change back to default blueprints
+yo sails-rest-api:blueprints --no-default # The same as above
+yo sails-rest-api:blueprints --default # Change back to default blueprints
 ```
 
 ### Blueprints List
