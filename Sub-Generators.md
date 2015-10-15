@@ -498,7 +498,7 @@ Each response responds with the following JSON structure:
 + `message` contains detailed message what exactly was happened on the server;
 + `data` contains result of the response, for instance array of records;
 
-### Ready-2-Use Responses
+### List of Responses
 
 We have a few responses already implemented with predefined HTTP status, code and message.
 This list of the responses contains the following: **badRequest**, **created**, **forbidden**, **negotiate**, **notFound**, **ok**, **serverError**, **unauthorized**.
@@ -662,7 +662,7 @@ module.exports = {
 };
 ```
 
-## Services
+## Service
 
 ### Quick Overview
 
@@ -689,7 +689,7 @@ List of these Sails services contains the following:
 
 Each service has own repository (check the links above) where describes their API and configuration. All of these services is already included in generator in `api/services` so you can call it right away from your code.
 
-### List of the services
+### List of the Services
 
 #### CipherService
 
