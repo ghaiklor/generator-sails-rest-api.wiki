@@ -85,7 +85,7 @@ An API call to find and return model instances from the data adapter using the s
 
 `find` blueprint contains a lot of fixes.
 
-First of all, it optimises select data from database based on required fields and populates only associations, that you really need to populate. It mixins metadata in the root of a response also, so you know total count of records, criteria, current page, etc...
+First of all, it optimises select data from database based on required fields and populates only associations, that you really need to populate. It mixins metadata in the root of a response also, except the total count of records. You can get them via `GET /tickets/count`.
 
 Examples of API call:
 
