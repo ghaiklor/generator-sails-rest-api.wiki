@@ -332,6 +332,8 @@ The same applies to routes configuration. All the routes binds automatically tha
 
 We didn't change anything here, just added few controllers and simplify their scaffolding.
 
+**This generator will only create a Controller, if you need both model and controller, use Model generator instead**
+
 ### Running
 
 ```shell
@@ -452,7 +454,8 @@ yo sails-rest-api:logger
 
 > A model represents a collection of structured data, usually corresponding to a single table or collection in a database. Models are usually defined by creating a file in an app's `api/models/` folder.
 
-We do nothing here, just scaffolds the structure for tests and api.
+We do nothing here, just scaffolds the structure for tests and api.  
+This generator will act like `sails generate api` which means that it will generate both `api/models/Model.js` and `api/controllers/ModelController.js`.
 
 ### Running
 
